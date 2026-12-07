@@ -125,7 +125,30 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   .tbl-wrap{max-height:560px;overflow:auto;border:1px solid var(--border);border-radius:10px}
   .pos{color:var(--up);font-weight:600}.neg{color:var(--down);font-weight:600}
   footer{margin:18px 0 6px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.8}
+  /* 表格横向滚动容器：JS 会把不在 .tbl-wrap 内的 table 自动包进来（移动端可横滑，桌面无溢出时无视觉变化） */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   @media(max-width:960px){.grid2{grid-template-columns:1fr}.topright{margin-left:0}}
+  /* ═══ 手机断点（≤680px）：tabs 横向滑动、顶卡堆叠、区块内边距收窄 ═══ */
+  @media(max-width:680px){
+    body{padding:10px 8px}
+    .card{padding:12px;border-radius:10px}
+    h1{font-size:18px}
+    .top{gap:10px}
+    .topright{width:100%;flex-wrap:wrap}
+    #updStatus{max-width:none}
+    #btnUpdate{flex:1 1 100%}
+    .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto;min-width:112px;padding:10px;font-size:14px}
+    .tab .tv{display:none}
+    .mod{flex-wrap:wrap;row-gap:6px}
+    .mod .verdict{margin-left:0}
+    .ablock .ahead{padding:12px 12px 8px}
+    .ablock .abody{padding:2px 12px 12px}
+    .ablock .aval{font-size:20px}
+    .readline .r{flex:1 1 100%;min-width:0}
+    .zt-sec{grid-template-columns:1fr!important}
+  }
 </style>
 </head>
 <body><div class="wrap">
@@ -2141,5 +2164,13 @@ const POOL=ZTPOOL.pool||{}, S=POOL.sentiment||{}, PAPER=ZTPOOL.paper||{},
   document.getElementById('ztRules').innerHTML=(RULES.length?RULES:[{name:'--',value:'暂无规则'}]).map(function(r){
     return '<div class="zt-chip"><b>'+ztEsc(r.name)+'</b>：'+ztEsc(r.value)+'</div>';}).join('');
 })();
+})();
+/* ═══ 移动端适配：不在 .tbl-wrap 内的表格自动包一层横向滚动容器（在所有动态表格生成后执行） ═══ */
+(function(){
+  document.querySelectorAll('table').forEach(function(t){
+    if(t.closest('.tbl-wrap')||t.closest('.table-scroll'))return;
+    const d=document.createElement('div');d.className='table-scroll';
+    t.parentNode.insertBefore(d,t);d.appendChild(t);
+  });
 })();
 </script></body></html>
